@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>School Fee Management</title>
+</head>
+<body>
+    <h1>Welcome to School Fee Management System</h1>
+
+    {% if current_user.is_authenticated %}
+        <p>Hello, {{ current_user.username }}!</p>
+        <a href="/profile">Go to Profile</a> |
+        <a href="/logout">Logout</a>
+    {% else %}
+        <a href="/login">Login</a> |
+        <a href="/signup">Create New Account</a>
+    {% endif %}
+</body>
+</html>

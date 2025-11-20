@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Successful</title>
+    <style>
+        body { font-family: Arial; text-align: center; margin-top: 80px; }
+        h2 { color: green; }
+    </style>
+</head>
+<body>
+    <h2>Payment Successful!</h2>
+    <p>You paid ₹{{ amount }}</p>
+
+    <p>Payment ID: {{ session.id }}</p>
+    <p>Status: {{ txn.status }}</p>
+
+    <br>
+    <a href="/profile">Back to Profile</a>
+    <a href="/dashboard">Go to Dashboard</a>
+
+</body>
+</html>

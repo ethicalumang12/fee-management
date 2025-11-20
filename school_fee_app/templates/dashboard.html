@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: #f0f2f5;
+        display: flex;
+        height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+        width: 250px;
+        background: #1e1f26;
+        color: white;
+        padding-top: 30px;
+        height: 100vh;
+        position: fixed;
+    }
+
+    .sidebar h2 {
+        text-align: center;
+        margin-bottom: 40px;
+        font-size: 22px;
+        font-weight: 600;
+    }
+
+    .sidebar a {
+        display: block;
+        color: #cfd1d4;
+        padding: 14px 25px;
+        text-decoration: none;
+        font-size: 16px;
+        margin: 8px 0;
+        transition: 0.3s;
+    }
+
+    .sidebar a:hover {
+        background: #34343f;
+        color: white;
+    }
+
+    /* Main content */
+    .main {
+        margin-left: 250px;
+        padding: 30px;
+        width: calc(100% - 250px);
+    }
+
+    .title {
+        font-size: 26px;
+        font-weight: 600;
+        margin-bottom: 25px;
+    }
+
+    /* Cards */
+    .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+    }
+
+    .card {
+        background: white;
+        padding: 20px;
+        border-radius: 14px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .card h3 {
+        margin: 0 0 10px;
+        font-size: 20px;
+    }
+
+    .button {
+        display: inline-block;
+        background: #0066ff;
+        color: white;
+        padding: 10px 14px;
+        margin-top: 12px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 15px;
+    }
+
+    .button:hover {
+        background: #004bcc;
+    }
+
+    .logout {
+        background: #ff4d4d !important;
+    }
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>🏫 School Panel</h2>
+    <a href="{{ url_for('dashboard') }}">🏠 Dashboard</a>
+    <a href="{{ url_for('profile') }}">📝 Edit Profile</a>
+    <a href="{{ url_for('pay') }}">💳 Pay Fees</a>
+    <a href="{{ url_for('logout') }}" class="logout">🚪 Logout</a>
+</div>
+
+<!-- Main Area -->
+<div class="main">
+
+    <div class="title">Welcome, {{ student.name }} 👋</div>
+
+    <div class="card-grid">
+
+        <!-- Student Info -->
+        <div class="card">
+            <h3>👨‍🎓 Student Information</h3>
+            <p><b>Name:</b> {{ student.name }}</p>
+            <p><b>Class:</b> {{ student.class_name }}</p>
+            <p><b>Roll No:</b> {{ student.roll_no }}</p>
+            <p><b>Parent Phone:</b> {{ student.parent_phone }}</p>
+            <a class="button" href="{{ url_for('profile') }}">Update Info</a>
+        </div>
+
+        <!-- Fee Card -->
+        <div class="card">
+            <h3>💰 Fee Payment</h3>
+            <p>Pay your school fees securely.</p>
+            <a class="button" href="{{ url_for('pay') }}">Pay Now</a>
+        </div>
+
+        <!-- Account -->
+        <div class="card">
+            <h3>⚙ Account Settings</h3>
+            <p>Manage your login & security.</p>
+            <a class="button" style="background:#333" href="{{ url_for('logout') }}">Logout</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
